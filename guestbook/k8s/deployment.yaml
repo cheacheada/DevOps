@@ -34,7 +34,7 @@ spec:
               done
       containers:
         - name: web
-          image: ghcr.io/cheacheada/guestbook:de52b89
+          image: ghcr.io/cheacheada/guestbook:52cdbd4
           ports:
             - containerPort: 8000
           envFrom:
