@@ -5,3 +5,4 @@ __pycache__/
 *.log
 .reconcile.lock
 backups/
+guestbook/k8s/secret.yaml
