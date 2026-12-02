@@ -12,6 +12,24 @@ spec:
       labels:
         app: guestbook
     spec:
+      initContainers:
+        - name: wait-for-redis
+          image: redis:7-alpine
+          envFrom:
+            - configMapRef:
+                name: guestbook-config
+          env:
+            - name: REDISCLI_AUTH
+              valueFrom:
+                secretKeyRef:
+                  name: guestbook-secret
+                  key: REDIS_PASSWORD
+          command: ["sh", "-c"]
+          args:
+            - |
+              until redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping | grep -qx PONG; do
+                sleep 2
+              done
       containers:
         - name: web
           image: ghcr.io/cheacheada/guestbook:de52b89
