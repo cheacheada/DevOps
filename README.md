@@ -10,6 +10,7 @@ Ubuntu 24.04 LTS (WSL2)에서 셸, 네트워크, Dockerfile, Docker Compose를 �
 - [6주차 Dockerfile](week06/README.md)
 - [7주차 Compose 및 web=3 복구](week07/README.md)
 - [9주차 쿠버네티스](week09/README.md)
+- [10주차 쿠버네티스 배포와 서비스](week10/README.md)
 
 ## 실행
 ```bash
