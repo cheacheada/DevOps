@@ -51,14 +51,14 @@ spec:
               cpu: "500m"
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /healthz-intentional-error
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
             httpGet:
-              path: /readyz
+              path: /readyz-intentional-error
               port: 8000
             initialDelaySeconds: 3
             periodSeconds: 5
