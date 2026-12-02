@@ -12,6 +12,7 @@ Ubuntu 24.04 LTS (WSL2)에서 셸, 네트워크, Dockerfile, Docker Compose를 �
 - [9주차 쿠버네티스](week09/README.md)
 - [10주차 쿠버네티스 배포와 서비스](week10/README.md)
 - [11주차 쿠버네티스 설정과 상태 점검](week11/README.md)
+- [12주차 GitHub Actions](week12/README.md)
 
 ## 실행
 ```bash
