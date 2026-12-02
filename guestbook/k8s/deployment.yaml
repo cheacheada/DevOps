@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: guestbook
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: guestbook
@@ -11,6 +11,8 @@ spec:
     metadata:
       labels:
         app: guestbook
+      annotations:
+        config-version: "2"
     spec:
       initContainers:
         - name: wait-for-redis
@@ -34,7 +36,7 @@ spec:
         - name: web
           image: ghcr.io/cheacheada/guestbook:de52b89
           ports:
-            - containerPort: 5000
+            - containerPort: 8000
           envFrom:
             - configMapRef:
                 name: guestbook-config
@@ -50,13 +52,13 @@ spec:
           livenessProbe:
             httpGet:
               path: /healthz
-              port: 5000
+              port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /readyz
-              port: 5000
+              port: 8000
             initialDelaySeconds: 3
             periodSeconds: 5
